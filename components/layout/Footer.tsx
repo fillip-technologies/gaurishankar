@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Clock,
-  // HeartHandshake, // used by hidden Donate button
+  HeartHandshake,
   Mail,
   MapPin,
   Phone,
@@ -146,7 +146,7 @@ export function Footer() {
                   aria-hidden="true"
                   size={18}
                 />
-                <span>Temple office support</span>
+                <a href="tel:+918825175889" className="transition hover:text-[var(--color-alert-icon)]">+91 88251 75889</a>
               </li>
               <li className="flex gap-3">
                 <Mail
@@ -154,19 +154,17 @@ export function Footer() {
                   aria-hidden="true"
                   size={18}
                 />
-                <span>info@gaurishankardham.org</span>
+                <a href="mailto:rajeevshastri83@gmail.com" className="break-all transition hover:text-[var(--color-alert-icon)]">rajeevshastri83@gmail.com</a>
               </li>
             </ul>
 
-            {/* Donate button hidden for now
             <Link
-              href="/donation"
+              href="/donate"
               className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--color-warm-saffron)] px-5 py-3 text-sm font-bold text-[var(--color-white)] shadow-[0_12px_28px_color-mix(in_srgb,var(--color-warm-saffron)_30%,transparent)] transition hover:bg-[var(--color-donate-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-alert-icon)]"
             >
               <HeartHandshake aria-hidden="true" size={18} />
               Donate Online
             </Link>
-            */}
           </div>
         </div>
 

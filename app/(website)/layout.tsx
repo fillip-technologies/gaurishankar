@@ -1,3 +1,4 @@
+import { DonatePopup } from "@/components/donate/DonatePopup";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingQuickActions } from "@/components/layout/FloatingQuickActions";
 import { Header } from "@/components/layout/Header";
@@ -19,6 +20,7 @@ export default async function WebsiteLayout({
       <main>{children}</main>
       <Footer />
       <FloatingQuickActions liveDarshanVideo={liveDarshanVideo} />
+      <DonatePopup />
     </LanguageProvider>
   );
 }

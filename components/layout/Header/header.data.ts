@@ -2,7 +2,7 @@ import {
   BadgeIndianRupee,
   CalendarCheck,
   Gift,
-  // HandHeart, // used by hidden Donation item
+  HandHeart,
   Home,
   ShieldCheck,
 } from "lucide-react";
@@ -14,11 +14,12 @@ export const alertItems: AlertItem[] = [
   { label: "Temple Open: 5:00 AM - 9:00 PM", href: "/darshan" },
   { label: "Festival announcements", href: "/festivals" },
   { label: "Puja and seva information", href: "/services/puja-booking" },
-  // { label: "Support temple seva", href: "/donate" }, // hidden for now
+  { label: "Support temple seva", href: "/donate" },
 ];
 
 export const navItems: HeaderLink[] = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Darshan", href: "/darshan" },
   { label: "Aarti & Puja", href: "/aarti-puja" },
   { label: "Gallery", href: "/gallery" },
@@ -33,13 +34,12 @@ export const navItems: HeaderLink[] = [
 export const mobileNavItems: HeaderLink[] = navItems;
 
 export const serviceItems: ServiceItem[] = [
-  // Donation hidden for now
-  // {
-  //   label: "Donation",
-  //   href: "/donate",
-  //   description: "Support temple seva, daily rituals, and community service.",
-  //   icon: HandHeart,
-  // },
+  {
+    label: "Donation",
+    href: "/donate",
+    description: "Support temple seva, daily rituals, and community service.",
+    icon: HandHeart,
+  },
   {
     label: "Puja Booking",
     href: "/services/puja-booking",

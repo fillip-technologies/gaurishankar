@@ -46,6 +46,10 @@ function translateText(text: string, language: Language) {
 }
 
 function translateNode(node: Node, language: Language) {
+  if (node.parentElement?.closest("[data-no-translate]")) {
+    return;
+  }
+
   if (node.nodeType === Node.TEXT_NODE) {
     node.textContent = translateText(node.textContent ?? "", language);
     return;

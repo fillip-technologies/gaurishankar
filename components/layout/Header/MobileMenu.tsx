@@ -88,7 +88,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <span className="size-2 rounded-full bg-[var(--color-temple-maroon)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-temple-maroon)_14%,transparent)]" />
             Live Darshan
           </Link>
-          {/* Donate button hidden for now
           <Link
             href="/donate"
             onClick={onClose}
@@ -96,7 +95,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           >
             Donate
           </Link>
-          */}
         </div>
       </aside>
     </div>

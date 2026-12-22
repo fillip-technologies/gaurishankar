@@ -7,14 +7,14 @@ export const templeAddress = "Shri GauriShankar Temple Campus";
 export const contactDetails: ContactDetail[] = [
   {
     label: "Contact Number",
-    value: "+91 98765 43210",
-    href: "tel:+919876543210",
+    value: "+91 88251 75889",
+    href: "tel:+918825175889",
     icon: Phone,
   },
   {
     label: "Email ID",
-    value: "contact@example.com",
-    href: "mailto:contact@example.com",
+    value: "rajeevshastri83@gmail.com",
+    href: "mailto:rajeevshastri83@gmail.com",
     icon: Mail,
   },
   {
