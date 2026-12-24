@@ -1,5 +1,6 @@
 import type { PanchangSlide, TempleEvent } from "./upcoming-events.types";
 
+// No href: these festivals have no page of their own, so their cards show no link.
 export const upcomingEvents: TempleEvent[] = [
   {
     title: "Mahashivratri",
@@ -7,7 +8,7 @@ export const upcomingEvents: TempleEvent[] = [
     description:
       "A night of Shiva abhishek, aarti, sacred chants, and devotional offerings.",
     imageSrc: "/images/homepage/hero-new-3.png",
-    href: "/events/mahashivratri",
+    href: "",
   },
   {
     title: "Shravan Somvar",
@@ -15,7 +16,7 @@ export const upcomingEvents: TempleEvent[] = [
     description:
       "Special Monday darshan and Rudrabhishek rituals throughout the holy month of Shravan.",
     imageSrc: "/images/homepage/hero-new-1.png",
-    href: "/events/shravan-somvar",
+    href: "",
   },
   {
     title: "Nag Panchami",
@@ -23,7 +24,7 @@ export const upcomingEvents: TempleEvent[] = [
     description:
       "Traditional puja, milk offering, and blessings dedicated to Nag Devta and Lord Shiva.",
     imageSrc: "/images/homepage/slide-3.jpg",
-    href: "/events/nag-panchami",
+    href: "",
   },
   {
     title: "Pradosh Vrat",
@@ -31,7 +32,7 @@ export const upcomingEvents: TempleEvent[] = [
     description:
       "Evening Shiva puja with deep daan, stotra path, and peaceful temple prayers.",
     imageSrc: "/images/homepage/slide-4.jpg",
-    href: "/events/pradosh-vrat",
+    href: "",
   },
   {
     title: "Guru Purnima",
@@ -39,7 +40,7 @@ export const upcomingEvents: TempleEvent[] = [
     description:
       "A sacred day for guru vandana, satsang, blessings, and community seva.",
     imageSrc: "/images/homepage/mandir-view.png",
-    href: "/events/guru-purnima",
+    href: "",
   },
   {
     title: "Sawan Mela",
@@ -47,7 +48,7 @@ export const upcomingEvents: TempleEvent[] = [
     description:
       "A week of devotional music, temple decoration, bhajan evenings, and pilgrim gatherings.",
     imageSrc: "/images/homepage/slide-5.jpg",
-    href: "/events/sawan-mela",
+    href: "",
   },
 ];
 

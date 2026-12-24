@@ -14,15 +14,16 @@ import { CopyButton } from "./CopyButton";
 import { donateUpiDetails } from "./donate.data";
 
 /** How long a visitor browses before the popup appears. */
-const POPUP_DELAY_MS = 5_000;
-/** Shown at most once per browser session, so it never nags. */
-const STORAGE_KEY = "donate-popup-shown";
+const POPUP_DELAY_MS = 3_000;
 /** Pages where the popup would be redundant. */
 const HIDDEN_ON_PATHS = ["/donate"];
 
+/** The popup is always in Hindi, whichever language the site is set to. */
 export function DonatePopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  // Shown once per page load: a refresh shows it again, moving between pages does not.
+  const hasShownRef = useRef(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const isHiddenPath = HIDDEN_ON_PATHS.some(
@@ -30,12 +31,12 @@ export function DonatePopup() {
   );
 
   useEffect(() => {
-    if (isHiddenPath || sessionStorage.getItem(STORAGE_KEY)) {
+    if (isHiddenPath || hasShownRef.current) {
       return;
     }
 
     const timer = window.setTimeout(() => {
-      sessionStorage.setItem(STORAGE_KEY, "1");
+      hasShownRef.current = true;
       setIsOpen(true);
     }, POPUP_DELAY_MS);
 
@@ -75,6 +76,8 @@ export function DonatePopup() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          lang="hi"
+          data-no-translate
           role="dialog"
           aria-modal="true"
           aria-labelledby="donate-popup-title"
@@ -97,24 +100,23 @@ export function DonatePopup() {
                 ref={closeButtonRef}
                 type="button"
                 className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-white)_14%,transparent)] text-[var(--color-white)] transition hover:bg-[color-mix(in_srgb,var(--color-white)_26%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)]"
-                aria-label="Close donation popup"
+                aria-label="दान की सूचना बंद करें"
                 onClick={closePopup}
               >
                 <X aria-hidden="true" size={18} />
               </button>
 
-              <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent-gold)]">
-                Support Temple Seva
+              <p className="relative text-sm font-bold text-[var(--color-accent-gold)]">
+                मंदिर सेवा में सहयोग
               </p>
               <h2
                 id="donate-popup-title"
-                className="relative mt-2 font-[var(--font-cormorant),serif] text-3xl font-semibold leading-tight"
+                className="relative mt-2 font-[var(--font-noto-devanagari),serif] text-2xl font-semibold leading-snug sm:text-[28px]"
               >
-                Offer Your Seva to{" "}
-                <span className="text-[var(--color-accent-gold)]">Mahadev &amp; Maa Gauri</span>
+                <span className="text-[var(--color-accent-gold)]">महादेव और माँ गौरी</span> के चरणों में अपनी श्रद्धा अर्पित करें
               </h2>
               <p className="relative mx-auto mt-2 max-w-xs text-sm leading-6 text-[color-mix(in_srgb,var(--color-white)_80%,transparent)]">
-                Scan with any UPI app to donate directly to the temple trust.
+                किसी भी UPI ऐप से स्कैन करके सीधे मंदिर न्यास को दान करें।
               </p>
             </div>
 
@@ -122,7 +124,7 @@ export function DonatePopup() {
               <div className="mx-auto w-full max-w-[200px] rounded-xl border-2 border-[color-mix(in_srgb,var(--color-accent-gold)_60%,var(--color-border))] bg-[var(--color-white)] p-3">
                 <Image
                   src={donateUpiDetails.qrCodeImage}
-                  alt="UPI QR code for Sri Gourishankar Mandir Nyas Samiti"
+                  alt="श्री गौरीशंकर मंदिर न्यास समिति का UPI QR कोड"
                   width={440}
                   height={440}
                   unoptimized
@@ -144,7 +146,7 @@ export function DonatePopup() {
                 >
                   {donateUpiDetails.upiId}
                 </span>
-                <CopyButton value={donateUpiDetails.upiId} label="UPI ID" />
+                <CopyButton value={donateUpiDetails.upiId} label="UPI ID" hindi />
               </div>
 
               <a
@@ -152,7 +154,7 @@ export function DonatePopup() {
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-warm-saffron)] px-5 py-3 text-sm font-bold text-[var(--color-white)] transition hover:bg-[var(--color-donate-hover)] md:hidden"
               >
                 <HeartHandshake aria-hidden="true" size={18} />
-                Pay with UPI App
+                UPI ऐप से भुगतान करें
               </a>
 
               <div className="mt-5 flex items-center justify-center gap-5 text-sm font-bold">
@@ -161,7 +163,7 @@ export function DonatePopup() {
                   onClick={closePopup}
                   className="text-[var(--color-temple-maroon)] transition hover:text-[var(--color-warm-saffron)]"
                 >
-                  More ways to donate
+                  दान के अन्य तरीके
                 </Link>
                 <span className="h-4 w-px bg-[var(--color-border)]" aria-hidden="true" />
                 <button
@@ -169,7 +171,7 @@ export function DonatePopup() {
                   onClick={closePopup}
                   className="text-[var(--color-secondary-text)] transition hover:text-[var(--color-primary-text)]"
                 >
-                  Maybe later
+                  बाद में
                 </button>
               </div>
             </div>

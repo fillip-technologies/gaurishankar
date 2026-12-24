@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import Image from "next/image";
 
 import { themeCssVariables } from "@/src/constants/theme";
 
@@ -36,31 +37,43 @@ export function TrustSevaPageContent() {
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             {committeeMembers.map((member) => (
               <article
-                className="border border-[var(--color-border)] bg-[var(--color-warm-ivory)] p-5"
+                className="flex flex-col items-start gap-5 border border-[var(--color-border)] bg-[var(--color-warm-ivory)] p-5 sm:flex-row"
                 key={`${member.role}-${member.name}`}
               >
-                <p className="text-sm font-bold text-[var(--color-temple-maroon)]">
-                  {member.role}
-                </p>
-                <h3 className="mt-2 text-xl font-bold text-[var(--color-primary-text)]">
-                  {member.name}
-                </h3>
-                {member.detail ? (
-                  <p className="mt-1 text-sm font-semibold leading-6 text-[var(--color-secondary-text)]">
-                    {member.detail}
-                  </p>
+                {member.imageSrc ? (
+                  <Image
+                    src={member.imageSrc}
+                    alt={member.name}
+                    width={399}
+                    height={501}
+                    sizes="160px"
+                    className="aspect-[4/5] w-40 shrink-0 border border-[var(--color-accent-gold)] object-cover object-top md:w-32 lg:w-40"
+                  />
                 ) : null}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {member.phones.map((phone) => (
-                    <a
-                      className="inline-flex h-9 items-center gap-2 border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-sm font-bold text-[var(--color-temple-maroon)] transition hover:border-[var(--color-accent-gold)] hover:text-[var(--color-warm-saffron)]"
-                      href={`tel:${phone}`}
-                      key={phone}
-                    >
-                      <Phone aria-hidden="true" size={15} />
-                      {phone}
-                    </a>
-                  ))}
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[var(--color-temple-maroon)]">
+                    {member.role}
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold text-[var(--color-primary-text)]">
+                    {member.name}
+                  </h3>
+                  {member.detail ? (
+                    <p className="mt-1 text-sm font-semibold leading-6 text-[var(--color-secondary-text)]">
+                      {member.detail}
+                    </p>
+                  ) : null}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {member.phones.map((phone) => (
+                      <a
+                        className="inline-flex h-9 items-center gap-2 border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-sm font-bold text-[var(--color-temple-maroon)] transition hover:border-[var(--color-accent-gold)] hover:text-[var(--color-warm-saffron)]"
+                        href={`tel:${phone}`}
+                        key={phone}
+                      >
+                        <Phone aria-hidden="true" size={15} />
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}

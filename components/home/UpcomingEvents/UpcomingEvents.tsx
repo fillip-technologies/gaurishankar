@@ -79,7 +79,8 @@ export function UpcomingEvents() {
 
   return (
     <section
-      className="bg-[var(--color-soft-cream)] py-20 sm:py-24 lg:py-[120px]"
+      id="upcoming-events"
+      className="scroll-mt-24 bg-[var(--color-soft-cream)] py-20 sm:py-24 lg:py-[120px]"
       style={themeCssVariables}
       aria-labelledby="upcoming-events-title"
     >

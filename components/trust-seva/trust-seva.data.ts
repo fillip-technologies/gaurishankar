@@ -1,7 +1,8 @@
 export const committeeMembers = [
   {
     role: "Chairman",
-    name: "Shri Satyam Sahay",
+    name: "Kashish Bakshi",
+    imageSrc: "/home/kashish.jpg",
     detail: "Sub-Divisional Officer, Patna City",
     phones: ["9473191202"],
   },

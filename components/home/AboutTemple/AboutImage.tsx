@@ -8,7 +8,7 @@ import { ABOUT_TEMPLE_CONTENT } from "./about.constants";
 export function AboutImage() {
   return (
     <motion.div
-      className="relative min-h-[520px] overflow-hidden rounded-[32px] shadow-[0_28px_80px_color-mix(in_srgb,var(--color-temple-maroon)_16%,transparent)] lg:min-h-[680px]"
+      className="relative min-h-[400px] overflow-hidden sm:min-h-[520px] rounded-[32px] shadow-[0_28px_80px_color-mix(in_srgb,var(--color-temple-maroon)_16%,transparent)] lg:min-h-[680px]"
       initial={{ opacity: 0, x: -36 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.25 }}

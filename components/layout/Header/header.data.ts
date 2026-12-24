@@ -12,8 +12,8 @@ import type { AlertItem, HeaderLink, NavItem, ServiceItem } from "./header.types
 export const alertItems: AlertItem[] = [
   { eyebrow: "TEMPLE UPDATES", label: "Panchang updates", href: "/aarti-puja" },
   { label: "Temple Open: 5:00 AM - 9:00 PM", href: "/darshan" },
-  { label: "Festival announcements", href: "/festivals" },
-  { label: "Puja and seva information", href: "/services/puja-booking" },
+  { label: "Festival announcements", href: "/#upcoming-events" },
+  { label: "Puja and seva information", href: "/seva-rates" },
   { label: "Support temple seva", href: "/donate" },
 ];
 
@@ -29,7 +29,7 @@ export const navItems: NavItem[] = [
   { label: "Darshan", href: "/darshan" },
   { label: "Aarti & Puja", href: "/aarti-puja" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Guest", href: "/guest" },
+  // { label: "Guest", href: "/guest" }, // hidden for now; the page itself still works
   { label: "Priest", href: "/priest" },
   { label: "Trust Committee", href: "/trust-seva" },
   { label: "Seva Rates", href: "/seva-rates" },

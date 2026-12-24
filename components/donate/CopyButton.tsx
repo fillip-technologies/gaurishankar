@@ -6,9 +6,11 @@ import { useState } from "react";
 type CopyButtonProps = {
   value: string;
   label: string;
+  /** Fixed wording for places that are always in Hindi. By default the site language applies. */
+  hindi?: boolean;
 };
 
-export function CopyButton({ value, label }: CopyButtonProps) {
+export function CopyButton({ value, label, hindi = false }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -25,7 +27,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={`Copy ${label}`}
+      aria-label={hindi ? `${label} कॉपी करें` : `Copy ${label}`}
       className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_55%,var(--color-border))] bg-[var(--color-white)] px-3 py-1.5 text-xs font-bold text-[var(--color-temple-maroon)] transition hover:border-[var(--color-warm-saffron)] hover:text-[var(--color-warm-saffron)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-warm-saffron)]"
     >
       {copied ? (
@@ -33,7 +35,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       ) : (
         <Copy aria-hidden="true" size={14} />
       )}
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{hindi ? (copied ? "कॉपी हो गया" : "कॉपी करें") : copied ? "Copied" : "Copy"}</span>
     </button>
   );
 }

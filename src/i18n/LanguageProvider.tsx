@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
 import { englishToHindi, hindiToEnglish, type Language } from "./translations";
@@ -21,6 +21,22 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = "temple-language";
 const SKIP_SELECTOR = "script, style, textarea, input, select, [data-no-translate]";
+
+const languageListeners = new Set<() => void>();
+
+function subscribeToLanguage(listener: () => void) {
+  languageListeners.add(listener);
+  return () => languageListeners.delete(listener);
+}
+
+function readLanguage(): Language {
+  return window.localStorage.getItem(STORAGE_KEY) === "hi" ? "hi" : "en";
+}
+
+function setLanguage(nextLanguage: Language) {
+  window.localStorage.setItem(STORAGE_KEY, nextLanguage);
+  languageListeners.forEach((listener) => listener());
+}
 
 function normalize(text: string) {
   return text.replace(/\s+/g, " ").trim();
@@ -71,22 +87,8 @@ function translateNode(node: Node, language: Language) {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window === "undefined") {
-      return "en";
-    }
-
-    const storedLanguage = window.localStorage.getItem(STORAGE_KEY);
-
-    return storedLanguage === "hi" || storedLanguage === "en"
-      ? storedLanguage
-      : "en";
-  });
-
-  const setLanguage = (nextLanguage: Language) => {
-    setLanguageState(nextLanguage);
-    window.localStorage.setItem(STORAGE_KEY, nextLanguage);
-  };
+  // The server always renders English, so the first browser render must match it before switching.
+  const language = useSyncExternalStore<Language>(subscribeToLanguage, readLanguage, () => "en");
 
   const value = useMemo<LanguageContextValue>(
     () => ({

@@ -89,7 +89,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
         <div className="grid gap-3 border-t border-[var(--color-border)] p-5">
           <Link
-            href="/live-darshan"
+            href="/darshan"
             onClick={onClose}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--color-warm-saffron)] bg-[var(--color-white)] text-sm font-semibold text-[var(--color-temple-maroon)] transition hover:border-[var(--color-hover-gold)] hover:text-[var(--color-warm-saffron)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)]"
           >

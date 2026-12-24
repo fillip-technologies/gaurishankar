@@ -231,8 +231,8 @@ const topics: Topic[] = [
     strong: ["volunteer", "bhandara", "meal", "sevadar", "भंडारा", "स्वयंसेव", "भोजन"],
     weak: ["help", "food", "prasad", "प्रसाद"],
     answer: (language) => ({
-      text: pick(language, "To help with meal seva, fill in the volunteer form on the Information page.", "भोजन सेवा में सहयोग के लिए जानकारी पेज पर स्वयंसेवक फ़ॉर्म भरें।"),
-      links: [{ label: pick(language, "Information page", "जानकारी पेज"), href: "/information" }],
+      text: pick(language, "To help with meal seva, please call the temple and tell them when you are available.", "भोजन सेवा में सहयोग के लिए कृपया मंदिर को फ़ोन करके बताएँ कि आप कब उपलब्ध हैं।"),
+      links: [callLink(language)],
     }),
   },
   {

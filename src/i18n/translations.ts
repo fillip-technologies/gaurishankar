@@ -23,7 +23,7 @@ export const englishToHindi: Record<string, string> = {
   "Gaighat, Patna-7 | Operated by Bihar State Religious Trust Board, Government of Bihar": "गायघाट, पटना-7 | बिहार राज्य धार्मिक न्यास परिषद् (बिहार सरकार) द्वारा संचालित",
   "Committee Members and Contact": "समिति पदाधिकारी एवं संपर्क",
   "Chairman": "अध्यक्ष",
-  "Shri Satyam Sahay": "श्री सत्यम सहाय",
+  "Kashish Bakshi": "कशिश बख्शी",
   "Sub-Divisional Officer, Patna City": "अनुमंडल पदाधिकारी, पटना सिटी",
   "Vice Chairman and Puja Path Incharge": "उपाध्यक्ष सह पूजा-पाठ प्रभारी",
   "Shri Rajendra Yadav": "श्री राजेन्द्र यादव",
