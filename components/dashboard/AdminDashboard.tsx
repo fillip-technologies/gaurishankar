@@ -9,6 +9,7 @@ import { themeCssVariables } from "@/src/constants/theme";
 import { dashboardNavItems } from "./dashboard.data";
 import { AdminEventsSection } from "./events/AdminEventsSection";
 import { AdminGallerySection } from "./gallery/AdminGallerySection";
+import { AdminHeroSection } from "./hero/AdminHeroSection";
 import { AdminOverview } from "./overview/AdminOverview";
 import { AdminShringarSection } from "./shringar/AdminShringarSection";
 
@@ -55,7 +56,7 @@ export function AdminDashboard() {
     >
       <div className="grid min-h-screen lg:grid-cols-[280px_minmax(0,1fr)]">
         {/* Sidebar */}
-        <aside className="border-b border-[var(--color-border)] bg-[var(--color-temple-maroon)] px-5 py-5 text-[var(--color-white)] lg:border-b-0 lg:border-r lg:border-[color-mix(in_srgb,var(--color-accent-gold)_34%,var(--color-temple-maroon))]">
+        <aside className="min-w-0 border-b border-[var(--color-border)] bg-[var(--color-temple-maroon)] px-5 py-5 text-[var(--color-white)] lg:border-b-0 lg:border-r lg:border-[color-mix(in_srgb,var(--color-accent-gold)_34%,var(--color-temple-maroon))]">
           <div className="flex items-center justify-between gap-4 lg:block">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-alert-icon)]">
@@ -119,7 +120,9 @@ export function AdminDashboard() {
                     ? "Gallery Management"
                     : activeTab === "Events"
                       ? "Events Management"
-                      : "Admin Overview"}
+                      : activeTab === "Hero Slides"
+                        ? "Hero Slides Management"
+                        : "Admin Overview"}
                 </h2>
               </div>
 
@@ -150,6 +153,8 @@ export function AdminDashboard() {
           {/* Body Content based on Active Tab */}
           {activeTab === "Gallery" ? (
             <AdminGallerySection />
+          ) : activeTab === "Hero Slides" ? (
+            <AdminHeroSection />
           ) : activeTab === "Shringar" ? (
             <AdminShringarSection />
           ) : activeTab === "Events" ? (

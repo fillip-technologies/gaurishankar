@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 
+import { AboutMenu } from "./AboutMenu";
 import { navItems } from "./header.data";
 import { MegaMenu } from "./MegaMenu";
 
@@ -20,6 +21,12 @@ export function Navbar({ isScrolled }: NavbarProps) {
         <ul className="flex h-full items-center gap-1">
           {navItems.map((item) => {
             const isServices = item.label === "Services";
+
+            if (item.children) {
+              return (
+                <AboutMenu key={item.label} label={item.label} items={item.children} />
+              );
+            }
 
             return (
               <li className="group relative flex h-full items-center" key={item.label}>

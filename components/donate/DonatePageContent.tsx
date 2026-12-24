@@ -53,8 +53,8 @@ export function DonatePageContent() {
             Donate to Shri GauriShankar Temple
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-[var(--color-secondary-text)]">
-            Your offering supports daily puja, aarti, temple upkeep, and community
-            seva. Donate instantly with any UPI app, or transfer directly to the
+            Your offering supports daily puja, aarti, mandir construction,
+            temple upkeep, and community seva. Donate instantly with any UPI app, or transfer directly to the
             temple trust&apos;s bank account.
           </p>
         </div>

@@ -5,6 +5,10 @@ export type HeaderLink = {
   href: string;
 };
 
+export type NavItem = HeaderLink & {
+  children?: HeaderLink[];
+};
+
 export type HeaderIcon = LucideIcon;
 
 export type AlertItem = HeaderLink & {

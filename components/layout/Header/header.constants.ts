@@ -7,6 +7,7 @@ export const HEADER_COLORS = masterColors;
 export const HEADER_BRAND = {
   nameHindi: "श्री गौरीशंकर मंदिर",
   subtitleEnglish: "Shri GauriShankar Temple",
+  location: "Patna City",
   logoSrc: "/images/logo/temple-logo.png",
 } as const;
 

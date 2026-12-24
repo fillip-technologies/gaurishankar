@@ -3,6 +3,7 @@ import {
   CalendarDays,
   HandHeart,
   Image as ImageIcon,
+  Images,
   // IndianRupee, // used by hidden Donation items
   ScrollText,
   Sparkles,
@@ -20,6 +21,7 @@ import type {
 
 export const dashboardNavItems: DashboardNavItem[] = [
   { label: "Overview", icon: ScrollText, isActive: true },
+  { label: "Hero Slides", icon: Images },
   { label: "Shringar", icon: Sparkles },
   // { label: "Darshan", icon: Video }, // hidden for now
   // { label: "Seva", icon: HandHeart }, // hidden for now

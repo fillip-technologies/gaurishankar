@@ -52,8 +52,15 @@ export function MainHeader({
             <span className="block truncate font-[var(--font-noto-devanagari),var(--font-geist-sans)] text-lg font-semibold leading-6 text-[var(--color-temple-name)] sm:text-xl">
               {HEADER_BRAND.nameHindi}
             </span>
-            <span className="mt-0.5 block truncate text-xs font-medium uppercase tracking-[0.13em] text-[var(--color-english-subtitle)]">
+            <span className="block truncate text-xs font-semibold uppercase leading-3 tracking-[0.05em] text-[var(--color-temple-maroon)] sm:tracking-[0.13em] lg:mt-0.5 lg:leading-4">
               {HEADER_BRAND.subtitleEnglish}
+            </span>
+            <span className="flex items-center gap-2.5 whitespace-nowrap text-[11px] font-extrabold uppercase leading-[14px] tracking-[0.2em] text-[var(--color-temple-maroon)] lg:text-xs lg:leading-[18px]">
+              {HEADER_BRAND.location}
+              <span
+                aria-hidden="true"
+                className="h-0.5 flex-1 rounded-full bg-[linear-gradient(to_right,var(--color-accent-gold),transparent)]"
+              />
             </span>
           </span>
         </Link>

@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { templeAddress, templeMapHref } from "@/components/contact/contact.data";
 import { themeCssVariables } from "@/src/constants/theme";
 
 import { AuthorizedAccessModal } from "./AuthorizedAccessModal";
@@ -130,7 +131,14 @@ export function Footer() {
                   aria-hidden="true"
                   size={18}
                 />
-                <span>Shri GauriShankar Temple</span>
+                <a
+                  href={templeMapHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="max-w-xs leading-6 transition hover:text-[var(--color-alert-icon)]"
+                >
+                  {templeAddress}
+                </a>
               </li>
               <li className="flex gap-3">
                 <Clock

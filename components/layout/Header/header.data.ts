@@ -7,7 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import type { AlertItem, HeaderLink, ServiceItem } from "./header.types";
+import type { AlertItem, HeaderLink, NavItem, ServiceItem } from "./header.types";
 
 export const alertItems: AlertItem[] = [
   { eyebrow: "TEMPLE UPDATES", label: "Panchang updates", href: "/aarti-puja" },
@@ -17,9 +17,15 @@ export const alertItems: AlertItem[] = [
   { label: "Support temple seva", href: "/donate" },
 ];
 
-export const navItems: HeaderLink[] = [
+export const aboutMenuItems: HeaderLink[] = [
+  { label: "About Mandir", href: "/about" },
+  { label: "Our History", href: "/about/history" },
+  { label: "Mandir Construction", href: "/about/construction" },
+];
+
+export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About", href: "/about", children: aboutMenuItems },
   { label: "Darshan", href: "/darshan" },
   { label: "Aarti & Puja", href: "/aarti-puja" },
   { label: "Gallery", href: "/gallery" },
@@ -31,7 +37,7 @@ export const navItems: HeaderLink[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const mobileNavItems: HeaderLink[] = navItems;
+export const mobileNavItems: NavItem[] = navItems;
 
 export const serviceItems: ServiceItem[] = [
   {

@@ -6,10 +6,17 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { HERO_AUTOPLAY_INTERVAL_MS } from "./hero.constants";
-import { heroSlides } from "./hero.data";
+import type { HeroSlide } from "./hero.types";
 
-export function HeroSlider() {
-  const [activeIndex, setActiveIndex] = useState(0);
+type HeroSliderProps = {
+  slides: HeroSlide[];
+};
+
+export function HeroSlider({ slides }: HeroSliderProps) {
+  const slideCount = slides.length;
+  const [currentIndex, setActiveIndex] = useState(0);
+  // Fewer slides may arrive when the page refreshes its data
+  const activeIndex = currentIndex < slideCount ? currentIndex : 0;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const didSwipeRef = useRef(false);
 
@@ -18,19 +25,19 @@ export function HeroSlider() {
       const nextIndex = current + direction;
 
       if (nextIndex < 0) {
-        return heroSlides.length - 1;
+        return slideCount - 1;
       }
 
-      if (nextIndex >= heroSlides.length) {
+      if (nextIndex >= slideCount) {
         return 0;
       }
 
       return nextIndex;
     });
-  }, []);
+  }, [slideCount]);
 
   useEffect(() => {
-    if (lightboxIndex !== null) {
+    if (lightboxIndex !== null || slideCount < 2) {
       return;
     }
 
@@ -39,7 +46,7 @@ export function HeroSlider() {
     }, HERO_AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(intervalId);
-  }, [lightboxIndex, showSlide]);
+  }, [lightboxIndex, showSlide, slideCount]);
 
   useEffect(() => {
     if (lightboxIndex === null) {
@@ -64,7 +71,7 @@ export function HeroSlider() {
   return (
     <motion.div
       className="absolute inset-0 cursor-grab overflow-hidden active:cursor-grabbing"
-      drag="x"
+      drag={slideCount > 1 ? "x" : false}
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.08}
       onDragEnd={(_, info) => {
@@ -90,7 +97,7 @@ export function HeroSlider() {
       aria-roledescription="swipeable image carousel"
     >
       <AnimatePresence initial={false}>
-        {heroSlides.map((slide, index) =>
+        {slides.map((slide, index) =>
           index === activeIndex ? (
             <motion.div
               key={slide.id}
@@ -130,7 +137,7 @@ export function HeroSlider() {
         aria-label="Hero slide indicators"
         onClick={(event) => event.stopPropagation()}
       >
-        {heroSlides.map((slide, index) => (
+        {slideCount > 1 && slides.map((slide, index) => (
           <button
             type="button"
             key={slide.id}
@@ -147,7 +154,7 @@ export function HeroSlider() {
       </div>
 
       <AnimatePresence>
-        {lightboxIndex !== null ? (
+        {lightboxIndex !== null && slides[lightboxIndex] ? (
           <motion.div
             className="fixed inset-0 z-[10000] flex items-center justify-center bg-[color-mix(in_srgb,var(--color-primary-text)_86%,transparent)] p-4 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -182,8 +189,8 @@ export function HeroSlider() {
               onClick={(event) => event.stopPropagation()}
             >
               <Image
-                src={heroSlides[lightboxIndex].imageSrc}
-                alt={heroSlides[lightboxIndex].alt}
+                src={slides[lightboxIndex].imageSrc}
+                alt={slides[lightboxIndex].alt}
                 fill
                 sizes="96vw"
                 className="object-contain"

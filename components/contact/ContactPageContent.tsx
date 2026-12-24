@@ -106,7 +106,8 @@ export function ContactPageContent() {
               src={googleMapEmbedSrc}
               title="Google Map - Shri GauriShankar Temple"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
             />
           </section>
         </div>

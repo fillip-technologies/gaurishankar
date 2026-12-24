@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import { CalendarDays, Image as ImageIcon, Loader2, RefreshCw, Sparkles } from "lucide-react";
+import { CalendarDays, Image as ImageIcon, Images, Loader2, RefreshCw, Sparkles } from "lucide-react";
 
 import { eventsService } from "@/src/services/events/events.service";
 import { galleryService } from "@/src/services/gallery/gallery.service";
@@ -45,6 +45,7 @@ const isLiveEvent = (event: TempleEventRecord) => {
 };
 
 const quickActions: { label: string; tab: string; icon: LucideIcon }[] = [
+  { label: "Change Hero Slides", tab: "Hero Slides", icon: Images },
   { label: "Manage Events", tab: "Events", icon: CalendarDays },
   { label: "Upload Gallery", tab: "Gallery", icon: ImageIcon },
   { label: "Update Shringar", tab: "Shringar", icon: Sparkles },

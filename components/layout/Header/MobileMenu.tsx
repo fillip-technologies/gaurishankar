@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { useLanguage } from "@/src/i18n/LanguageProvider";
 
+import { MobileSubmenu } from "./MobileSubmenu";
 import { mobileNavItems } from "./header.data";
 
 type MobileMenuProps = {
@@ -67,7 +68,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-6">
           <div className="grid gap-1">
-            {mobileNavItems.map((item) => (
+            {mobileNavItems.map((item) => item.children ? (
+              <MobileSubmenu
+                key={item.label}
+                label={item.label}
+                items={item.children}
+                onNavigate={onClose}
+              />
+            ) : (
               <Link
                 href={item.href}
                 key={item.label}
