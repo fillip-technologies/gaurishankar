@@ -2,8 +2,9 @@
 
 import { MessageCircle, Radio } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
+import { NandiChat } from "@/components/chatbot/NandiChat";
 import { themeCssVariables } from "@/src/constants/theme";
 import type { YouTubeDarshanVideo } from "@/src/types/youtube";
 
@@ -15,6 +16,13 @@ type FloatingQuickActionsProps = {
 
 export function FloatingQuickActions({ liveDarshanVideo }: FloatingQuickActionsProps) {
   const [isLiveDarshanOpen, setIsLiveDarshanOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const chatButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeChat = useCallback(() => {
+    setIsChatOpen(false);
+    chatButtonRef.current?.focus();
+  }, []);
 
   return (
     <div
@@ -42,8 +50,12 @@ export function FloatingQuickActions({ liveDarshanVideo }: FloatingQuickActionsP
       </button>
 
       <button
+        ref={chatButtonRef}
         type="button"
-        className="pointer-events-auto absolute right-4 bottom-0 grid size-24 place-items-center rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_42%,var(--color-border))] bg-[var(--color-warm-ivory)] shadow-[0_18px_46px_color-mix(in_srgb,var(--color-temple-maroon)_20%,transparent)] transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)]"
+        onClick={() => setIsChatOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={isChatOpen}
+        className="pointer-events-auto absolute right-4 bottom-0 grid cursor-pointer size-24 place-items-center rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_42%,var(--color-border))] bg-[var(--color-warm-ivory)] shadow-[0_18px_46px_color-mix(in_srgb,var(--color-temple-maroon)_20%,transparent)] transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)]"
         aria-label="Ask Nandi chatbot"
       >
         <span className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,var(--color-accent-gold)_20%,transparent)] [animation:ask-nandi-pulse_2.6s_ease-in-out_infinite]" />
@@ -84,6 +96,7 @@ export function FloatingQuickActions({ liveDarshanVideo }: FloatingQuickActionsP
           50% { transform: scale(1.08); opacity: 0.12; }
         }
       `}</style>
+      <NandiChat isOpen={isChatOpen} onClose={closeChat} />
       <LiveDarshanModal
         isOpen={isLiveDarshanOpen}
         onClose={() => setIsLiveDarshanOpen(false)}

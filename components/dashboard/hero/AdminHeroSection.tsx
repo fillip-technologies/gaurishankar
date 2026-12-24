@@ -97,26 +97,58 @@ export function AdminHeroSection() {
   // Built-in images that are not in the dashboard yet, matched by their description.
   const missingBuiltIn = builtInSlides.filter((item) => !slides.some((slide) => slide.alt === item.alt));
 
+  const uploadMissingBuiltIn = async () => {
+    for (const slide of missingBuiltIn) {
+      const res = await fetch(slide.imageSrc);
+      if (!res.ok) throw new Error("Could not read the current website images");
+      const blob = await res.blob();
+      const name = slide.imageSrc.split("/").pop() ?? "slide.png";
+      await heroService.createSlide({ alt: slide.alt, isPublished: true }, new File([blob], name, { type: blob.type }));
+    }
+  };
+
   // Copies the images that ship with the website into the dashboard so they can be edited too.
   const importBuiltIn = () =>
     runChange(async () => {
       try {
-        for (const slide of missingBuiltIn) {
-          const res = await fetch(slide.imageSrc);
-          if (!res.ok) throw new Error("Could not read the current website images");
-          const blob = await res.blob();
-          const name = slide.imageSrc.split("/").pop() ?? "slide.png";
-          await heroService.createSlide(
-            { alt: slide.alt, isPublished: true },
-            new File([blob], name, { type: blob.type }),
-          );
-        }
+        await uploadMissingBuiltIn();
       } finally {
         setSlides(await heroService.getAllSlides());
       }
     });
 
-  const visibleCount = slides.filter((slide) => slide.isPublished).length;
+  // Makes the home page show only the built-in images, in their own order. Other slides are hidden, not deleted.
+  const showOnlyBuiltIn = () => {
+    const names = builtInSlides.map((slide) => slide.imageSrc.split("/").pop()).join(", ");
+    if (!confirm(`Show only ${names} on the home page? The other slides will be hidden, not deleted.`)) return;
+
+    runChange(async () => {
+      try {
+        await uploadMissingBuiltIn();
+
+        const records = await heroService.getAllSlides();
+        const chosen = builtInSlides.flatMap((item) => records.find((slide) => slide.alt === item.alt) ?? []);
+        const others = records.filter((slide) => !chosen.includes(slide));
+
+        await heroService.reorderSlides([...chosen, ...others].map((slide) => slide._id));
+        for (const slide of chosen) {
+          if (!slide.isPublished) await heroService.updateSlide(slide._id, { isPublished: true });
+        }
+        for (const slide of others) {
+          if (slide.isPublished) await heroService.updateSlide(slide._id, { isPublished: false });
+        }
+      } finally {
+        setSlides(await heroService.getAllSlides());
+      }
+    });
+  };
+
+  const visibleSlides = slides.filter((slide) => slide.isPublished);
+  const showsOnlyBuiltIn =
+    visibleSlides.length === builtInSlides.length &&
+    visibleSlides.every((slide, index) => slide.alt === builtInSlides[index].alt);
+
+  const visibleCount = visibleSlides.length;
   let summary = `${visibleCount} of ${slides.length} showing on the home page, in this order.`;
   if (!hasLoaded) summary = "The large sliding images at the top of the home page.";
   else if (visibleCount === 0) summary = "No slides to show, so the home page is using its built-in images.";
@@ -139,15 +171,16 @@ export function AdminHeroSection() {
             <RefreshCw size={14} className={isLoading ? "animate-spin text-[var(--color-temple-maroon)]" : ""} />
             Refresh
           </button>
-          {slides.length > 0 && missingBuiltIn.length > 0 ? (
+          {slides.length > 0 && !showsOnlyBuiltIn ? (
             <button
               type="button"
-              onClick={importBuiltIn}
+              onClick={showOnlyBuiltIn}
               disabled={isLoading || isBusy}
-              title={missingBuiltIn.map((slide) => slide.alt).join("\n")}
+              title={builtInSlides.map((slide) => slide.alt).join("\n")}
               className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-temple-maroon)] bg-white px-4 py-2.5 text-xs font-semibold text-[var(--color-temple-maroon)] transition hover:bg-[var(--color-soft-cream)] disabled:opacity-60"
             >
-              Import built-in images ({missingBuiltIn.length})
+              {isBusy ? <Loader2 size={14} className="animate-spin" /> : null}
+              {isBusy ? "Saving..." : `Show only the ${builtInSlides.length} website images`}
             </button>
           ) : null}
           <button
